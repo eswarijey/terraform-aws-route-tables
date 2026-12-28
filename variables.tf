@@ -11,16 +11,16 @@ variable "internet_gateway_id" {
   type        = string
 }
 variable "public_subnet_ids" {
-  description = "Subnets routed directly to the internet gateway."
-  type        = list(string)
+  description = "Public subnet IDs keyed by logical subnet name."
+  type        = map(string)
 }
 variable "private_app_subnet_ids" {
   description = "Application subnets sharing the optional NAT route."
-  type        = list(string)
+  type        = map(string)
 }
 variable "isolated_data_subnet_ids" {
   description = "Database subnets with local routing only."
-  type        = list(string)
+  type        = map(string)
 }
 
 variable "tags" {

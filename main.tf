@@ -38,16 +38,14 @@ resource "aws_main_route_table_association" "isolated_data" {
 }
 
 resource "aws_route_table_association" "public" {
-  for_each = toset(var.public_subnet_ids)
+  for_each = var.public_subnet_ids
 
   route_table_id = aws_route_table.public.id
   subnet_id      = each.value
-
-  depends_on = [aws_main_route_table_association.isolated_data]
 }
 
 resource "aws_route_table_association" "private_app" {
-  for_each = toset(var.private_app_subnet_ids)
+  for_each = var.private_app_subnet_ids
 
   route_table_id = aws_route_table.private_app.id
   subnet_id      = each.value
@@ -56,7 +54,7 @@ resource "aws_route_table_association" "private_app" {
 }
 
 resource "aws_route_table_association" "isolated_data" {
-  for_each = toset(var.isolated_data_subnet_ids)
+  for_each = var.isolated_data_subnet_ids
 
   route_table_id = aws_route_table.isolated_data.id
   subnet_id      = each.value
